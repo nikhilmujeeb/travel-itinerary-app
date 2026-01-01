@@ -1,0 +1,50 @@
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>✈️ Travel Itinerary Explorer</h1>
+      <p>Discover amazing destinations and book your perfect getaway</p>
+    </div>
+    <a (click)="viewCart()" class="cart-btn">
+      🛒 View Cart
+      @if (getCartCount() > 0) {
+        <span class="cart-count">{{ getCartCount() }}</span>
+      }
+    </a>
+  </header>
+
+  <select [(ngModel)]="selectedDestination" (change)="onDestinationChange()" class="dropdown">
+    @for (dest of destinations; track dest) {
+      <option [value]="dest">{{ dest }}</option>
+    }
+  </select>
+
+  <div class="cards">
+    @for (pkg of filteredPackages; track pkg.id) {
+      <div class="card">
+        <h3>{{ pkg.country }} - {{ pkg.place }}</h3>
+        <p><strong>Food:</strong> {{ pkg.foodPreference }}</p>
+        <p><strong>Activities:</strong></p>
+        <ul style="padding-left: 20px; margin-bottom: 12px;">
+          @for (activity of pkg.activities; track activity) {
+            <li>{{ activity }}</li>
+          }
+        </ul>
+        <p><strong>Hotel:</strong> {{ pkg.hotelType }} ({{ pkg.nights }} nights)</p>
+        <p><strong>Flight Charges:</strong> ${{ pkg.flightCharges }}</p>
+        <p><strong>Total Cost:</strong> ${{ pkg.totalCost }}</p>
+        <button (click)="addToCart(pkg)" class="btn">Add to Cart</button>
+      </div>
+    }
+  </div>
+
+  @if (filteredPackages.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🌍</div>
+      <h2>No packages found for this destination</h2>
+      <p>Try selecting a different destination</p>
+      <button (click)="selectedDestination = 'All Destinations'; applyFilter()" class="btn">
+        Show All Packages
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,60 @@
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>🧳 My Travel Cart</h1>
+      <p>Review your selected travel packages</p>
+    </div>
+    <button (click)="goHome()" class="btn btn-secondary">← Back to Itineraries</button>
+  </header>
+
+  @if (isEmpty) {
+    <div class="empty-state">
+      <div class="empty-icon">🧳</div>
+      <h2>Your cart is empty</h2>
+      <p>Discover amazing travel packages and add them to your cart</p>
+      <button (click)="goHome()" class="btn">Browse Destinations</button>
+    </div>
+  }
+
+  @if (!isEmpty) {
+    <div class="cart-items">
+      @for (pkg of cart; track pkg.id) {
+        <div class="cart-item">
+          <div class="item-header">
+            <h3>{{ pkg.country }} - {{ pkg.place }}</h3>
+            <button (click)="removeFromCart(pkg.id)" class="remove-btn">Remove</button>
+          </div>
+          <div>
+            <p><strong>Food Preference:</strong> {{ pkg.foodPreference }}</p>
+            <p><strong>Activities:</strong> {{ pkg.activities.join(', ') }}</p>
+            <p><strong>Hotel Type:</strong> {{ pkg.hotelType }} ({{ pkg.nights }} nights)</p>
+            <p><strong>Flight Charges:</strong> ${{ pkg.flightCharges }}</p>
+            <p><strong>Total Cost:</strong> ${{ pkg.totalCost }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="summary-card">
+      <h2>Booking Summary</h2>
+      <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+        <span>Items in cart:</span>
+        <span>{{ cart.length }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+        <span>Estimated savings:</span>
+        <span class="estimated-savings">-${{ estimatedSavings }}</span>
+      </div>
+      <div style="padding: 12px 0; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); margin: 12px 0; font-weight: 600; font-size: 1.1rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <span>Total Amount:</span>
+          <span style="color: var(--primary);">${{ totalAmount }}</span>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--gray-600); margin-bottom: 16px;">
+        All prices include taxes and service fees
+      </p>
+      <button (click)="checkout()" class="btn" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  }
+</div>

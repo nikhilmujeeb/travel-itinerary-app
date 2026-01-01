@@ -1,0 +1,109 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.header-content h1 {
+  font-size: 2.2rem;
+  margin: 0;
+  color: var(--dark);
+}
+
+.subtitle {
+  color: var(--gray-700);
+  margin-top: var(--spacing-sm);
+  font-size: 1.1rem;
+}
+
+.controls {
+  margin-bottom: var(--spacing-xl);
+}
+
+.dropdown {
+  max-width: 300px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  background-color: white;
+  transition: var(--transition);
+}
+
+.dropdown:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.card-content {
+  padding: var(--spacing-md);
+}
+
+.card h3 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--dark);
+}
+
+.card p {
+  margin-bottom: var(--spacing-xs);
+  color: var(--gray-700);
+}
+
+.card strong {
+  color: var(--gray-900);
+}
+
+.activities {
+  margin: var(--spacing-sm) 0;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+}
+
+.price {
+  font-weight: 600;
+  color: var(--primary);
+  margin: var(--spacing-sm) 0;
+}
+
+.add-btn {
+  width: 100%;
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-sm);
+}
+
+.cart-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.cart-preview:hover {
+  background-color: var(--gray-100);
+}
+
+.cart-count {
+  background-color: var(--primary);
+  color: white;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
